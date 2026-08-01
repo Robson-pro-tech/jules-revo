@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-900: #0d1321;
+  --color-slate-800: #151b29;
+  --color-slate-700: #191f2e;
+  --color-slate-600: #242a39;
+  --color-slate-500: #334155;
+  --color-lime-400: #d1ff26;
+  --color-lime-500: #a3cc1e;
+  --color-emerald-500: #10B981;
+  --color-red-500: #FF4B4B;
+
+  --font-hanken: 'Hanken Grotesk', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-slate-900);
+    color: white;
+    font-family: var(--font-inter);
+  }
+}
