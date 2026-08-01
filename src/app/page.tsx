@@ -41,7 +41,7 @@ export default function Dashboard() {
       </header>
 
       {/* Featured Wallet Glass Card */}
-      <div className="bg-slate-800/40 backdrop-blur-xl rounded-[28px] p-6 mb-6 border border-white/10 relative overflow-hidden shadow-2xl">
+      <div className="bg-slate-900/80 backdrop-blur-xl rounded-3xl p-6 mb-6 border border-white/10 relative overflow-hidden shadow-2xl">
         {/* Internal Glow */}
         <div className="absolute -top-24 -right-12 w-48 h-48 bg-lime-400/20 blur-[50px] rounded-full pointer-events-none"></div>
         <div className="absolute -bottom-24 -left-12 w-48 h-48 bg-violet-500/20 blur-[50px] rounded-full pointer-events-none"></div>
@@ -68,13 +68,13 @@ export default function Dashboard() {
           </div>
 
           <div className="flex gap-3">
-             <button className="flex-1 bg-lime-400 text-slate-950 font-semibold py-3 rounded-2xl flex justify-center items-center gap-2 hover:bg-lime-300 transition-colors shadow-lg shadow-lime-400/20">
+             <button className="flex-1 bg-lime-400 text-slate-950 font-semibold py-3 rounded-full flex justify-center items-center gap-2 hover:bg-lime-300 transition-colors shadow-lg shadow-lime-400/20">
                <ArrowUpRight size={18} /> Send
              </button>
-             <button className="flex-1 bg-white/10 backdrop-blur-md text-white font-semibold py-3 rounded-2xl border border-white/10 flex justify-center items-center gap-2 hover:bg-white/20 transition-colors">
+             <button className="flex-1 bg-white/10 backdrop-blur-md text-white font-semibold py-3 rounded-full border border-white/10 flex justify-center items-center gap-2 hover:bg-white/20 transition-colors">
                <ArrowDownLeft size={18} /> Add
              </button>
-             <button className="w-12 h-[48px] bg-white/5 backdrop-blur-md text-white rounded-2xl border border-white/10 flex justify-center items-center hover:bg-white/10 transition-colors">
+             <button className="w-12 h-[48px] bg-white/5 backdrop-blur-md text-white rounded-full border border-white/10 flex justify-center items-center hover:bg-white/10 transition-colors">
                <MoreHorizontal size={18} />
              </button>
           </div>
@@ -91,7 +91,7 @@ export default function Dashboard() {
               <button className="px-2 py-1 rounded text-slate-400">YTD</button>
            </div>
         </div>
-        <div className="h-32 w-full bg-slate-800/30 backdrop-blur-md rounded-3xl border border-white/5 relative overflow-hidden flex items-end">
+        <div className="h-32 w-full bg-slate-900/80 backdrop-blur-md rounded-3xl border border-white/5 relative overflow-hidden flex items-end">
            {/* Mock smooth multi-color area gradient chart */}
            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full h-full absolute inset-0">
               <defs>

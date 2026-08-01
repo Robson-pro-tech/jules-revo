@@ -23,7 +23,7 @@ export default function Cards() {
         <div className={`w-full h-full relative preserve-3d transition-all duration-500 hover:rotate-y-12 hover:rotate-x-12 ${isFrozen ? "grayscale opacity-80" : ""}`}>
 
           {/* Main Card Body (Mesh Gradient/Metallic) */}
-          <div className="absolute inset-0 bg-slate-900 rounded-[24px] border border-white/20 shadow-2xl overflow-hidden backdrop-blur-xl">
+          <div className="absolute inset-0 bg-slate-900 rounded-3xl border border-white/20 shadow-2xl overflow-hidden backdrop-blur-xl">
              {/* Mesh Gradient Glows */}
              <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-slate-700 via-slate-900 to-black opacity-80"></div>
              <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-lime-400/30 blur-[60px] rounded-full mix-blend-screen"></div>
@@ -77,10 +77,10 @@ export default function Cards() {
 
         {/* Quick Actions (Floating below card) */}
         <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-4 z-20">
-           <button onClick={() => setShowCVV(!showCVV)} className="flex items-center gap-2 bg-slate-800/90 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full text-xs font-medium text-white shadow-xl hover:bg-slate-700 transition-colors">
+           <button onClick={() => setShowCVV(!showCVV)} className="flex items-center gap-2 bg-slate-900/80 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full text-xs font-medium text-white shadow-xl hover:bg-slate-700 transition-colors">
               {showCVV ? <EyeOff size={14} /> : <Eye size={14} />} {showCVV ? "Hide Details" : "Show Details"}
            </button>
-           <button className="flex items-center gap-2 bg-slate-800/90 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full text-xs font-medium text-white shadow-xl hover:bg-slate-700 transition-colors">
+           <button className="flex items-center gap-2 bg-slate-900/80 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full text-xs font-medium text-white shadow-xl hover:bg-slate-700 transition-colors">
               <Settings size={14} /> Settings
            </button>
         </div>
@@ -88,7 +88,7 @@ export default function Cards() {
 
       {/* CVV Reveal Area (if active) */}
       {showCVV && (
-         <div className="bg-lime-400/10 border border-lime-400/20 rounded-2xl p-4 mb-6 flex justify-between items-center animate-in fade-in slide-in-from-top-4">
+         <div className="bg-lime-400/10 border border-lime-400/20 rounded-3xl p-4 mb-6 flex justify-between items-center animate-in fade-in slide-in-from-top-4">
             <div>
                <div className="text-xs text-lime-400/80 mb-1">CVV</div>
                <div className="font-mono text-2xl font-bold text-lime-400 tracking-widest">492</div>
@@ -103,7 +103,7 @@ export default function Cards() {
       {/* Security Controls - Glassmorphism */}
       <div className="mt-8">
         <h2 className="text-sm font-semibold text-slate-200 mb-3 px-1">Security</h2>
-        <div className="bg-slate-800/30 backdrop-blur-xl rounded-[28px] border border-white/5 overflow-hidden">
+        <div className="bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-white/5 overflow-hidden">
 
           <label className="flex items-center justify-between p-5 cursor-pointer hover:bg-white/5 transition-colors border-b border-white/5">
             <div className="flex items-center gap-4">

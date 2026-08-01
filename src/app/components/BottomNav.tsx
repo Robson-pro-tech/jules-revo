@@ -9,7 +9,7 @@ export default function BottomNav() {
 
   const links = [
     { href: "/", label: "Home", icon: Home },
-    { href: "/transfer", label: "Transfer", icon: Send },
+    { href: "/send", label: "Transfer", icon: Send },
     { href: "/cards", label: "Cards", icon: CreditCard },
     { href: "/analytics", label: "Analytics", icon: PieChart },
     { href: "/profile", label: "Profile", icon: User },

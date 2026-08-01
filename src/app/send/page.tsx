@@ -58,7 +58,7 @@ export default function Transfer() {
       </header>
 
       {/* Converter Section - Glassmorphism */}
-      <div className="bg-slate-800/40 backdrop-blur-xl rounded-[32px] p-2 border border-white/10 mb-8 shadow-xl relative">
+      <div className="bg-slate-900/80 backdrop-blur-xl rounded-3xl p-2 border border-white/10 mb-8 shadow-xl relative">
         {/* From */}
         <div className="bg-white/5 rounded-3xl p-5 mb-2 hover:bg-white/10 transition-colors">
           <label className="text-xs font-medium text-slate-400 mb-2 block uppercase tracking-wider">You Send</label>
@@ -67,7 +67,7 @@ export default function Transfer() {
               <select
                 value={fromCurrency}
                 onChange={(e) => setFromCurrency(e.target.value)}
-                className="appearance-none bg-black/20 hover:bg-black/40 border border-white/5 rounded-2xl pl-3 pr-8 py-2 text-white font-mono font-medium outline-none cursor-pointer backdrop-blur-md transition-all"
+                className="appearance-none bg-black/20 hover:bg-black/40 border border-white/5 rounded-full pl-3 pr-8 py-2 text-white font-mono font-medium outline-none cursor-pointer backdrop-blur-md transition-all"
               >
                 {currencies.map(c => <option key={c.code} value={c.code} className="bg-slate-900">{c.flag} {c.code}</option>)}
               </select>
@@ -101,7 +101,7 @@ export default function Transfer() {
               <select
                 value={toCurrency}
                 onChange={(e) => setToCurrency(e.target.value)}
-                className="appearance-none bg-black/20 hover:bg-black/40 border border-white/5 rounded-2xl pl-3 pr-8 py-2 text-white font-mono font-medium outline-none cursor-pointer backdrop-blur-md transition-all"
+                className="appearance-none bg-black/20 hover:bg-black/40 border border-white/5 rounded-full pl-3 pr-8 py-2 text-white font-mono font-medium outline-none cursor-pointer backdrop-blur-md transition-all"
               >
                 {currencies.map(c => <option key={c.code} value={c.code} className="bg-slate-900">{c.flag} {c.code}</option>)}
               </select>
@@ -131,7 +131,7 @@ export default function Transfer() {
               }`}
             >
               <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${isSelected ? "bg-lime-400 text-slate-900" : "bg-white/10 text-slate-300"}`}>
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${isSelected ? "bg-lime-400 text-slate-900" : "bg-white/10 text-slate-300"}`}>
                   <Icon size={20} />
                 </div>
                 <div className="text-left">
