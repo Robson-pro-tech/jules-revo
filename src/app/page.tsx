@@ -1,157 +1,144 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, ArrowDownLeft, RefreshCcw, CreditCard, Lock } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, ArrowDownLeft, MoreHorizontal } from "lucide-react";
 
 export default function Dashboard() {
-  const [activeCurrency, setActiveCurrency] = useState("USD");
+  const [activeCurrency] = useState("USD");
 
   const currencies = [
     { code: "USD", flag: "🇺🇸", balance: "12,450.00", account: "9876543210", routing: "021000021" },
     { code: "EUR", flag: "🇪🇺", balance: "4,230.50", iban: "DE89370400440532013000", bic: "MARKDEF1XXX" },
     { code: "GBP", flag: "🇬🇧", balance: "850.25", sortCode: "20-45-14", account: "12345678" },
-    { code: "JPY", flag: "🇯🇵", balance: "250,000", account: "1234567" },
   ];
 
   const activeWallet = currencies.find((c) => c.code === activeCurrency) || currencies[0];
 
-  const actions = [
-    { label: "Send", icon: ArrowUpRight },
-    { label: "Receive", icon: ArrowDownLeft },
-    { label: "Exchange", icon: RefreshCcw },
-    { label: "Cards", icon: CreditCard },
-    { label: "Vaults", icon: Lock },
+  const quickContacts = [
+    { name: "Emma", color: "bg-pink-500", img: "https://i.pravatar.cc/150?img=1" },
+    { name: "David", color: "bg-blue-500", img: "https://i.pravatar.cc/150?img=11" },
+    { name: "Sarah", color: "bg-purple-500", img: "https://i.pravatar.cc/150?img=5" },
+    { name: "Mike", color: "bg-orange-500", img: "https://i.pravatar.cc/150?img=8" },
   ];
 
   return (
-    <div className="p-4 md:p-8 max-w-4xl mx-auto">
-      <header className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-hanken font-bold text-white">Good morning, Alex</h1>
-          <p className="text-slate-400 text-sm">Here is your portfolio summary</p>
+    <div className="p-6">
+      {/* Header */}
+      <header className="flex justify-between items-center mb-6 pt-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-lime-400 to-emerald-400 p-[2px]">
+             <Image width={150} height={150} src="https://i.pravatar.cc/150?img=33" alt="Profile" className="w-full h-full rounded-full border-2 border-slate-900 object-cover" />
+          </div>
+          <div>
+            <h1 className="text-xl font-hanken font-bold text-white leading-tight">Alex Rivera</h1>
+            <p className="text-slate-400 text-xs">Pro Member</p>
+          </div>
         </div>
-        <div className="w-10 h-10 bg-slate-700 rounded-full border border-slate-600"></div>
+        <button className="w-10 h-10 bg-white/5 backdrop-blur-md rounded-full border border-white/10 flex items-center justify-center text-slate-300">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </button>
       </header>
 
-      {/* Currency Selector Carousel */}
-      <div className="flex gap-4 overflow-x-auto pb-4 mb-6 scrollbar-hide">
-        {currencies.map((currency) => (
-          <button
-            key={currency.code}
-            onClick={() => setActiveCurrency(currency.code)}
-            className={`flex items-center gap-3 px-5 py-3 rounded-2xl min-w-[140px] transition-all border ${
-              activeCurrency === currency.code
-                ? "bg-slate-700 border-lime-400/50 shadow-[0_0_15px_rgba(209,255,38,0.1)]"
-                : "bg-slate-800 border-slate-700 hover:border-slate-500"
-            }`}
-          >
-            <span className="text-2xl">{currency.flag}</span>
-            <div className="text-left">
-              <div className="font-mono text-sm font-medium text-slate-300">{currency.code}</div>
-              <div className="font-hanken font-bold text-white">
-                {currency.code === "JPY" ? "¥" : currency.code === "EUR" ? "€" : currency.code === "GBP" ? "£" : "$"}{currency.balance}
-              </div>
+      {/* Featured Wallet Glass Card */}
+      <div className="bg-slate-900/80 backdrop-blur-xl rounded-3xl p-6 mb-6 border border-white/10 relative overflow-hidden shadow-2xl">
+        {/* Internal Glow */}
+        <div className="absolute -top-24 -right-12 w-48 h-48 bg-lime-400/20 blur-[50px] rounded-full pointer-events-none"></div>
+        <div className="absolute -bottom-24 -left-12 w-48 h-48 bg-violet-500/20 blur-[50px] rounded-full pointer-events-none"></div>
+
+        <div className="relative z-10">
+          <div className="flex justify-between items-start mb-4">
+            <div className="flex items-center gap-2 bg-black/20 rounded-full px-3 py-1 border border-white/5">
+              <span className="text-sm">{activeWallet.flag}</span>
+              <span className="text-xs font-mono font-medium text-slate-300">{activeWallet.code}</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
             </div>
-          </button>
-        ))}
-      </div>
+          </div>
 
-      {/* Featured Wallet Details */}
-      <div className="bg-slate-800 rounded-3xl p-6 md:p-8 mb-8 border border-slate-700 relative overflow-hidden">
-        {/* Glow effect */}
-        <div className="absolute -top-20 -right-20 w-64 h-64 bg-lime-400/10 blur-3xl rounded-full pointer-events-none"></div>
-
-        <div className="flex justify-between items-start mb-8">
-          <div>
-            <div className="text-slate-400 mb-1 text-sm">Total {activeWallet.code} Balance</div>
-            <div className="text-4xl md:text-5xl font-hanken font-bold text-white flex items-baseline gap-2">
-               {activeWallet.code === "JPY" ? "¥" : activeWallet.code === "EUR" ? "€" : activeWallet.code === "GBP" ? "£" : "$"}
+          <div className="mb-6">
+            <div className="text-4xl font-hanken font-bold text-white tracking-tight flex items-baseline gap-1">
+               <span className="text-lime-400/80 text-2xl">
+                 {activeWallet.code === "EUR" ? "€" : activeWallet.code === "GBP" ? "£" : "$"}
+               </span>
                {activeWallet.balance}
             </div>
-          </div>
-          <span className="text-4xl">{activeWallet.flag}</span>
-        </div>
-
-        <div className="bg-slate-900/50 rounded-2xl p-4 border border-slate-700/50">
-          <div className="flex justify-between items-center mb-3">
-            <span className="text-sm text-slate-400 font-medium uppercase tracking-wider">Local Account Details</span>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            {activeWallet.account && (
-              <div>
-                <div className="text-xs text-slate-500 mb-1">Account Number</div>
-                <div className="font-mono text-sm text-slate-200">{activeWallet.account}</div>
-              </div>
-            )}
-            {activeWallet.routing && (
-              <div>
-                <div className="text-xs text-slate-500 mb-1">Routing Number (ACH/Wire)</div>
-                <div className="font-mono text-sm text-slate-200">{activeWallet.routing}</div>
-              </div>
-            )}
-            {activeWallet.iban && (
-              <div>
-                <div className="text-xs text-slate-500 mb-1">IBAN (SEPA)</div>
-                <div className="font-mono text-sm text-slate-200">{activeWallet.iban}</div>
-              </div>
-            )}
-            {activeWallet.bic && (
-              <div>
-                <div className="text-xs text-slate-500 mb-1">BIC/SWIFT</div>
-                <div className="font-mono text-sm text-slate-200">{activeWallet.bic}</div>
-              </div>
-            )}
-            {activeWallet.sortCode && (
-              <div>
-                <div className="text-xs text-slate-500 mb-1">Sort Code (FPS)</div>
-                <div className="font-mono text-sm text-slate-200">{activeWallet.sortCode}</div>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div className="grid grid-cols-5 gap-2 md:gap-4 mb-8">
-        {actions.map((action) => {
-          const Icon = action.icon;
-          return (
-            <button key={action.label} className="flex flex-col items-center gap-2 group">
-              <div className="w-12 h-12 md:w-14 md:h-14 bg-slate-800 rounded-full flex items-center justify-center text-lime-400 border border-slate-700 group-hover:bg-lime-400 group-hover:text-slate-900 transition-colors">
-                <Icon size={24} />
-              </div>
-              <span className="text-xs text-slate-400 font-medium group-hover:text-slate-200">{action.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Recent Activity Mock */}
-      <div>
-        <h2 className="text-lg font-hanken font-bold text-white mb-4">Recent Transactions</h2>
-        <div className="space-y-3">
-          {[
-            { name: "Apple Store", date: "Today, 14:20", amount: "-$120.00", icon: "🍎" },
-            { name: "Salary Deposit", date: "Yesterday, 09:00", amount: "+$4,500.00", icon: "🏢", positive: true },
-            { name: "Uber", date: "Aug 15, 20:45", amount: "-$15.50", icon: "🚗" },
-          ].map((tx, i) => (
-            <div key={i} className="flex items-center justify-between p-4 bg-slate-800/50 rounded-2xl border border-slate-700/30">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center text-xl">
-                  {tx.icon}
-                </div>
-                <div>
-                  <div className="font-medium text-slate-200">{tx.name}</div>
-                  <div className="text-xs text-slate-500">{tx.date}</div>
-                </div>
-              </div>
-              <div className={`font-mono font-medium ${tx.positive ? "text-emerald-500" : "text-white"}`}>
-                {tx.amount}
-              </div>
+            <div className="text-xs text-emerald-400 flex items-center gap-1 mt-1">
+               <ArrowUpRight size={12} /> +2.4% today
             </div>
-          ))}
+          </div>
+
+          <div className="flex gap-3">
+             <button className="flex-1 bg-lime-400 text-slate-950 font-semibold py-3 rounded-full flex justify-center items-center gap-2 hover:bg-lime-300 transition-colors shadow-lg shadow-lime-400/20">
+               <ArrowUpRight size={18} /> Send
+             </button>
+             <button className="flex-1 bg-white/10 backdrop-blur-md text-white font-semibold py-3 rounded-full border border-white/10 flex justify-center items-center gap-2 hover:bg-white/20 transition-colors">
+               <ArrowDownLeft size={18} /> Add
+             </button>
+             <button className="w-12 h-[48px] bg-white/5 backdrop-blur-md text-white rounded-full border border-white/10 flex justify-center items-center hover:bg-white/10 transition-colors">
+               <MoreHorizontal size={18} />
+             </button>
+          </div>
         </div>
       </div>
+
+      {/* Upgraded Chart Visual Area */}
+      <div className="mb-8 relative">
+        <div className="flex justify-between items-center mb-4">
+           <h2 className="text-sm font-semibold text-slate-200">Asset Velocity</h2>
+           <div className="flex gap-2 text-xs font-medium bg-white/5 p-1 rounded-lg border border-white/5">
+              <button className="px-2 py-1 rounded bg-white/10 text-white">1W</button>
+              <button className="px-2 py-1 rounded text-slate-400">1M</button>
+              <button className="px-2 py-1 rounded text-slate-400">YTD</button>
+           </div>
+        </div>
+        <div className="h-32 w-full bg-slate-900/80 backdrop-blur-md rounded-3xl border border-white/5 relative overflow-hidden flex items-end">
+           {/* Mock smooth multi-color area gradient chart */}
+           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full h-full absolute inset-0">
+              <defs>
+                 <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#d1ff26" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#d1ff26" stopOpacity="0.0" />
+                 </linearGradient>
+                 <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#8b5cf6" />
+                    <stop offset="50%" stopColor="#d1ff26" />
+                    <stop offset="100%" stopColor="#10b981" />
+                 </linearGradient>
+              </defs>
+              <path d="M0 100 L0 60 Q 25 30 50 50 T 100 20 L100 100 Z" fill="url(#chartGrad)" />
+              <path d="M0 60 Q 25 30 50 50 T 100 20" fill="none" stroke="url(#lineGrad)" strokeWidth="3" strokeLinecap="round" />
+           </svg>
+           {/* Interactive indicator mock */}
+           <div className="absolute left-[70%] top-[25%] -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-[0_0_10px_rgba(209,255,38,1)] border-2 border-lime-400"></div>
+           <div className="absolute left-[70%] top-0 h-full w-[1px] bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
+        </div>
+      </div>
+
+      {/* Quick Transfer Horizontal Avatar Bar */}
+      <div>
+        <div className="flex justify-between items-center mb-4">
+           <h2 className="text-sm font-semibold text-slate-200">Quick Transfer</h2>
+           <button className="text-xs text-lime-400 font-medium">See All</button>
+        </div>
+        <div className="flex gap-4 overflow-x-auto scrollbar-hide pb-2">
+           <button className="flex flex-col items-center gap-2 min-w-[64px]">
+              <div className="w-14 h-14 rounded-full border border-dashed border-slate-600 flex items-center justify-center text-slate-400 hover:border-lime-400 hover:text-lime-400 transition-colors">
+                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </div>
+              <span className="text-xs text-slate-400 font-medium">New</span>
+           </button>
+
+           {quickContacts.map((contact, i) => (
+             <button key={i} className="flex flex-col items-center gap-2 min-w-[64px] group">
+                <div className="relative w-14 h-14">
+                  <Image width={150} height={150} src={contact.img} alt={contact.name} className="w-full h-full rounded-full object-cover border-2 border-slate-900 group-hover:border-lime-400 transition-colors" />
+                </div>
+                <span className="text-xs text-slate-300 font-medium">{contact.name}</span>
+             </button>
+           ))}
+        </div>
+      </div>
+
     </div>
   );
 }

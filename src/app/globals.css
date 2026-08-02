@@ -6,8 +6,8 @@
   --color-slate-700: #191f2e;
   --color-slate-600: #242a39;
   --color-slate-500: #334155;
-  --color-lime-400: #d1ff26;
-  --color-lime-500: #a3cc1e;
+  --color-lime-400: #22C55E;
+  --color-lime-500: #16A34A;
   --color-emerald-500: #10B981;
   --color-red-500: #FF4B4B;
 
@@ -21,5 +21,27 @@
     background-color: var(--color-slate-900);
     color: white;
     font-family: var(--font-inter);
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .rotate-y-12 {
+    transform: rotateY(12deg);
+  }
+  .rotate-x-12 {
+    transform: rotateX(12deg);
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
